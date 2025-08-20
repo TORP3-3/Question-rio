@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionário de Inteligência Emocional Empresarial</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Tela de Boas-vindas -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-card card">
+                <div class="card__header">
+                    <h1>Questionário de Inteligência Emocional Empresarial</h1>
+                </div>
+                <div class="card__body">
+                    <p>Este questionário avalia sua inteligência emocional em 7 áreas essenciais para liderança empresarial:</p>
+                    <ul class="areas-list">
+                        <li>Autoconhecimento</li>
+                        <li>Controle Emocional</li>
+                        <li>Motivação e Resiliência</li>
+                        <li>Empatia</li>
+                        <li>Comunicação</li>
+                        <li>Influência e Inspiração</li>
+                        <li>Gestão de Conflitos</li>
+                    </ul>
+                    <div class="instructions">
+                        <h3>Instruções:</h3>
+                        <p>• São 21 perguntas, 3 para cada área</p>
+                        <p>• Selecione a alternativa que melhor descreve seu comportamento</p>
+                        <p>• Seja honesto em suas respostas para obter um resultado preciso</p>
+                        <p>• O questionário leva aproximadamente 5-10 minutos para ser completado</p>
+                    </div>
+                </div>
+                <div class="card__footer">
+                    <button class="btn btn--primary btn--lg" onclick="startQuestionnaire()">Iniciar Questionário</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela do Questionário -->
+        <div id="questionnaire-screen" class="screen">
+            <div id="question-card" class="card">
+                <div class="card__header">
+                    <h2 id="question-text"></h2>
+                </div>
+                <div class="card__body">
+                    <form id="options-form">
+                        <label><input type="radio" name="option" value="A"> <span id="optionA"></span></label><br>
+                        <label><input type="radio" name="option" value="B"> <span id="optionB"></span></label><br>
+                        <label><input type="radio" name="option" value="C"> <span id="optionC"></span></label>
+                    </form>
+                </div>
+                <div class="card__footer">
+                    <button class="btn btn--secondary" onclick="nextQuestion()">Próxima</button>
+                    <div id="progress-bar">
+                        <div id="progress"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Resultados -->
+        <div id="results-screen" class="screen">
+            <div class="results-card card">
+                <div class="card__header">
+                    <h1>Seus Resultados</h1>
+                </div>
+                <div class="card__body">
+                    <p>Pontuação Total: <span id="total-score"></span> / 63</p>
+                    <div id="area-scores"></div>
+                </div>
+                <div class="card__footer">
+                    <button class="btn btn--primary" onclick="restart()">Reiniciar Questionário</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
